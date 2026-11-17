@@ -48,3 +48,13 @@ def check_port():
     show_box(f"Port {port}: {result}")
 
 
+
+
+def password_problem(password, username):
+    """Check password rules and return the first problem found."""
+    if len(password) < MIN_LENGTH:
+        return f"too short (at least {MIN_LENGTH})"
+    elif password == username:
+        return "same as the username"
+    else:
+        return ""
