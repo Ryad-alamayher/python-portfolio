@@ -71,3 +71,44 @@ def check_password():
         show_box("Rejected: " + problem)
     else:
         show_box("Password accepted")
+
+
+
+
+def days_to_guess(digits, per_second):
+    """Calculate whole days needed to guess all possible PINs."""
+    total = 10 ** digits
+    days = total // per_second // 86400
+    return days
+
+
+def check_pin():
+    """Ask for PIN digits and guesses per second, then show days."""
+    digits = int(input("PIN digits: "))
+    per_second = int(input("Guesses per second: "))
+    days = days_to_guess(digits, per_second)
+    show_box(f"{digits} digits: {days} days")
+
+
+
+count = 0
+show_menu()
+
+while True:
+    choice = input("Choice (1, 2, 3, or q): ")
+    if choice == "1":
+        check_port()
+        count += 1
+    elif choice == "2":
+        check_password()
+        count += 1
+    elif choice == "3":
+        check_pin()
+        count += 1
+    elif choice == "q":
+        break
+    else:
+        print("Unknown choice.")
+
+show_box(f"Checks done: {count}")
+
