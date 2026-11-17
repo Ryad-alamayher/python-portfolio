@@ -58,3 +58,16 @@ def password_problem(password, username):
         return "same as the username"
     else:
         return ""
+
+
+
+
+def check_password():
+    """Ask for username and password and show if it is valid."""
+    username = input("Username: ")
+    password = input("Password: ")
+    problem = password_problem(password, username)
+    if problem != "":
+        show_box("Rejected: " + problem)
+    else:
+        show_box("Password accepted")
