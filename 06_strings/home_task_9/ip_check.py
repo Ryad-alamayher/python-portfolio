@@ -7,3 +7,21 @@ def is_valid_part(part):
     return part.isdecimal() and int(part) <= 255
 
 
+
+def ip_problem(address):
+    """Return the first problem with an IPv4 address, or "" if valid."""
+
+    if address.count(".") != 3:
+        return "it needs exactly 3 dots."
+
+
+    for part in address.split("."):
+        if part == "":
+            return "a part is empty."
+
+        if not is_valid_part(part):
+            return f"{part} is not a number from 0 to 255."
+
+
+    return ""
+
