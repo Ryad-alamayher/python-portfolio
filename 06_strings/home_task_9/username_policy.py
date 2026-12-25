@@ -37,3 +37,17 @@ def policy_problem(username):
         return f"the character {bad} is not allowed."
     
     return ""
+
+
+
+username = clean(input("New username: "))
+problem = policy_problem(username)
+
+if problem == "":
+    print(f"Accepted [{username}].")
+else:
+    print(f"Rejected [{username}]: {problem}")
+
+
+
+
