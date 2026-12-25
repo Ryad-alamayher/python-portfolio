@@ -25,3 +25,12 @@ def ip_problem(address):
 
     return ""
 
+
+
+address = input("IPv4 address: ").strip()
+problem = ip_problem(address)
+
+if problem == "":
+    print(f"{address} is valid.")
+else:
+    print(f"Invalid: {problem}")
